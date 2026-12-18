@@ -1,5 +1,5 @@
 {
-  "name": "gitbus",
+  "name": "codesilo",
   "version": "0.0.1",
   "description": "Who actually owns your codebase: top owner, ownership share, bus factor, and staleness per folder.",
   "keywords": [
@@ -13,14 +13,14 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/knowaraj/gitbus.git"
+    "url": "git+https://github.com/knowaraj/codesilo.git"
   },
-  "homepage": "https://github.com/knowaraj/gitbus#readme",
+  "homepage": "https://github.com/knowaraj/codesilo#readme",
   "bugs": {
-    "url": "https://github.com/knowaraj/gitbus/issues"
+    "url": "https://github.com/knowaraj/codesilo/issues"
   },
   "type": "module",
-  "bin": { "gitbus": "dist/cli.js" },
+  "bin": { "codesilo": "dist/cli.js" },
   "files": ["dist"],
   "scripts": {
     "dev": "tsx src/cli.ts",

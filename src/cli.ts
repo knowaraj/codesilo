@@ -33,7 +33,7 @@ const formatError = (err: unknown) => {
 };
 
 new Command()
-  .name("gitbus")
+  .name("codesilo")
   .version(pkg.version)
   .description("Who actually owns your codebase")
   .argument("[dir]", "git repo", ".")
@@ -88,7 +88,7 @@ new Command()
         );
       }
     } catch (e) {
-      console.error(pc.red("gitbus: " + formatError(e)));
+      console.error(pc.red("codesilo: " + formatError(e)));
       process.exit(1);
     }
   })

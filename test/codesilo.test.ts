@@ -35,7 +35,7 @@ test("rollup aggregates by depth and computes busFactor", () => {
 });
 
 test("history and built CLI work on a real git repo", () => {
-  const dir = mkdtempSync(join(tmpdir(), "gitbus-test-"));
+  const dir = mkdtempSync(join(tmpdir(), "codesilo-test-"));
   try {
     const git = (args: string[], author = "Alice") =>
       execFileSync("git", args, {
