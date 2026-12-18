@@ -1,6 +1,16 @@
 {
   "name": "gitwho",
   "version": "0.0.1",
+  "description": "Who actually owns your codebase: top owner, ownership share, bus factor, and staleness per folder.",
+  "keywords": [
+    "git",
+    "cli",
+    "ownership",
+    "bus-factor",
+    "codeowners",
+    "analytics",
+    "git-log"
+  ],
   "type": "module",
   "bin": { "gitwho": "dist/cli.js" },
   "files": ["dist"],
@@ -9,7 +19,7 @@
     "build": "tsup",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test test/*.test.ts",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": { "commander": "^12.1.0", "picocolors": "^1.1.0" },
   "devDependencies": {
