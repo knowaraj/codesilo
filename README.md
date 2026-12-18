@@ -1,5 +1,12 @@
 # codesilo
 
+[![npm version](https://img.shields.io/npm/v/codesilo)](https://www.npmjs.com/package/codesilo)
+[![npm downloads](https://img.shields.io/npm/dm/codesilo)](https://www.npmjs.com/package/codesilo)
+[![npm total downloads](https://img.shields.io/npm/dt/codesilo)](https://www.npmjs.com/package/codesilo)
+[![npm unpacked size](https://img.shields.io/npm/unpacked-size/codesilo)](https://www.npmjs.com/package/codesilo)
+[![node](https://img.shields.io/node/v/codesilo)](https://nodejs.org)
+[![license](https://img.shields.io/npm/l/codesilo)](./LICENSE)
+
 **Who actually owns your codebase?**  
 Instant, local-first git ownership, bus factor, and staleness per folder — right in your terminal.
 
@@ -194,4 +201,4 @@ npm test                # Run unit & integration tests
 
 ## License
 
-[MIT](./package.json)
+[MIT](./LICENSE)
