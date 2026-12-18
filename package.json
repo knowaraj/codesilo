@@ -1,5 +1,5 @@
 {
-  "name": "gitwho",
+  "name": "repolens",
   "version": "0.0.1",
   "description": "Who actually owns your codebase: top owner, ownership share, bus factor, and staleness per folder.",
   "keywords": [
@@ -11,8 +11,16 @@
     "analytics",
     "git-log"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/knowaraj/repolens.git"
+  },
+  "homepage": "https://github.com/knowaraj/repolens#readme",
+  "bugs": {
+    "url": "https://github.com/knowaraj/repolens/issues"
+  },
   "type": "module",
-  "bin": { "gitwho": "dist/cli.js" },
+  "bin": { "repolens": "dist/cli.js" },
   "files": ["dist"],
   "scripts": {
     "dev": "tsx src/cli.ts",
