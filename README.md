@@ -1,21 +1,21 @@
-# RepoLens
+# gitbus
 
 **Who actually owns your codebase?**  
 Instant, local-first git ownership, bus factor, and staleness per folder — right in your terminal.
 
 ```bash
-npx repolens
+npx gitbus
 ```
 
-No accounts, no cloud sync, no config files. Point `repolens` at any Git repository to immediately see who wrote what, where knowledge is dangerously siloed, and which areas haven't been touched in months.
+No accounts, no cloud sync, no config files. Point `gitbus` at any Git repository to immediately see who wrote what, where knowledge is dangerously siloed, and which areas haven't been touched in months.
 
 ---
 
-## Why `RepoLens`?
+## Why `gitbus`?
 
 Every engineering team hits the same questions:
 
-- **"Who should review this PR or own this incident?"** — `CODEOWNERS` goes stale; `repolens` reads the actual commit history.
+- **"Who should review this PR or own this incident?"** — `CODEOWNERS` goes stale; `gitbus` reads the actual commit history.
 - **"What happens if Alice goes on vacation (or leaves)?"** — Spot **bus factor = 1** silos before they become emergencies.
 - **"Which parts of the repo are abandoned?"** — See how recently each folder was touched alongside who owns it.
 - **"How has ownership shifted this year?"** — Slice history with `--since "6 months ago"` or drill into monorepo packages with `-d 2`.
@@ -60,14 +60,14 @@ Requires **Node.js >= 18** and **Git**.
 Run without installing:
 
 ```bash
-npx repolens
+npx gitbus
 ```
 
 Or install globally:
 
 ```bash
-npm install -g repolens
-repolens
+npm install -g gitbus
+gitbus
 ```
 
 ---
@@ -76,31 +76,31 @@ repolens
 
 ```bash
 # Inspect current repository (depth 1, top 20 folders)
-repolens
+gitbus
 
 # Drill down 2 levels deep (great for monorepos & src/* modules)
-repolens -d 2
+gitbus -d 2
 
 # Focus only on recent ownership (e.g., last 6 months or 1 year)
-repolens --since "6 months ago"
-repolens -d 2 --since "1 year ago"
+gitbus --since "6 months ago"
+gitbus -d 2 --since "1 year ago"
 
 # Inspect a specific repository or subdirectory
-repolens /path/to/repo
-repolens packages/api -d 2
+gitbus /path/to/repo
+gitbus packages/api -d 2
 
 # Show only the top 5 busiest areas
-repolens -n 5
+gitbus -n 5
 
 # Export structured JSON for scripts, dashboards, or CI checks
-repolens --json
+gitbus --json
 ```
 
 ### Scripting with `--json` + `jq`
 
 ```bash
 # List all high-risk silo areas (busFactor == 1 and share > 0.8)
-repolens --json | jq '.[] | select(.busFactor == 1 and .share > 0.8) | {path, owner, share}'
+gitbus --json | jq '.[] | select(.busFactor == 1 and .share > 0.8) | {path, owner, share}'
 ```
 
 ---
@@ -108,7 +108,7 @@ repolens --json | jq '.[] | select(.busFactor == 1 and .share > 0.8) | {path, ow
 ## CLI Reference
 
 ```text
-Usage: repolens [options] [dir]
+Usage: gitbus [options] [dir]
 ```
 
 | Argument / Option | Description | Default |
@@ -125,24 +125,24 @@ Usage: repolens [options] [dir]
 
 ## How It Works
 
-`repolens` is designed to be fast and accurate out of the box using native `git` commands:
+`gitbus` is designed to be fast and accurate out of the box using native `git` commands:
 
 1. **Live files only (`git ls-files`)**: Only files currently tracked in the working tree are counted, so deleted files and old experiments don't pollute current ownership.
 2. **Real code churn (`git log --relative --no-merges --numstat`)**:
    - Excludes merge commits (`--no-merges`) so integrators don't get false credit.
    - Ignores binary files (`-`) and counts lines added + deleted per author per file.
-   - Uses `--relative` so running `repolens packages/web` scopes cleanly to that subdirectory.
+   - Uses `--relative` so running `gitbus packages/web` scopes cleanly to that subdirectory.
 3. **Identity normalization (`.mailmap`)**: Uses `%aN`, so if your repo has a [`.mailmap`](https://git-scm.com/docs/gitmailmap) file, duplicate author names/emails are automatically merged.
 4. **Bus factor**: Contributors in each area are sorted by total lines changed; the bus factor is the smallest count of contributors needed to cross **50%** of total churn.
 5. **Sorting**: Areas are ranked by total lines changed (highest-churn areas first).
 
-> **Tip:** If one developer appears under two names (e.g., `Alice` and `Alice Smith`), add a `.mailmap` file to your repo root and `repolens` will combine their stats automatically.
+> **Tip:** If one developer appears under two names (e.g., `Alice` and `Alice Smith`), add a `.mailmap` file to your repo root and `gitbus` will combine their stats automatically.
 
 ---
 
 ## JSON Output Schema
 
-When `--json` is passed, `repolens` outputs an array of objects:
+When `--json` is passed, `gitbus` outputs an array of objects:
 
 ```json
 [
@@ -171,8 +171,8 @@ When `--json` is passed, `repolens` outputs an array of objects:
 ## Development
 
 ```bash
-git clone https://github.com/knowaraj/repolens.git
-cd repolens
+git clone https://github.com/knowaraj/gitbus.git
+cd gitbus
 npm install
 
 npm run dev -- .        # Run from source with tsx
