@@ -74,8 +74,9 @@ test("history and built CLI work on a real git repo", () => {
 
     const cliPath = join(process.cwd(), "dist/cli.js");
     const out = execFileSync("node", [cliPath, dir], { encoding: "utf8" });
-    assert.match(out, /AREA\s+OWNERSHIP\s+OWNER\s+BUS\s+LAST/);
-    assert.match(out, /src\s+.*83%\s+Alice\s+1\s+today\s+⚠/);
+    const plain = out.replace(/\x1B\[[0-9;]*m/g, "");
+    assert.match(plain, /AREA\s+OWNERSHIP\s+OWNER\s+BUS\s+LAST/);
+    assert.match(plain, /src\s+.*83%\s+Alice\s+1\s+today\s+⚠/);
 
     const jsonOut = execFileSync("node", [cliPath, dir, "--json"], { encoding: "utf8" });
     const parsed = JSON.parse(jsonOut);
